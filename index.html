@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6e9f4;--pn:#fff;--ln:#14172b;--tx:#14172b;--mu:#555d7a;--ac:#5b8cff;--hl:#ffd23f;--sh:#14172b}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1020;--pn:#171b33;--ln:#3b4474;--tx:#eaedfb;--mu:#a0a8c8;--sh:var(--ac)}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1020;--pn:#171b33;--ln:#3b4474;--tx:#eaedfb;--mu:#a0a8c8;--sh:color-mix(in srgb,var(--ac) 55%,#000)}}
 *{box-sizing:border-box}body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),var(--bg)),var(--bgimg) center/cover}
 aside{position:sticky;top:0;height:100vh;width:260px;flex:none;padding:28px 20px;background:var(--pn);border-right:2px solid var(--ln);display:flex;flex-direction:column;gap:24px}
@@ -18,16 +18,16 @@ a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 main{flex:1;max-width:860px;padding:48px 40px 24px}
 h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
 .lead{font-size:1.2rem;max-width:60ch;margin:0 0 8px}
-h2{font-size:1.2rem;margin:36px 0 14px;font-weight:800}
+h2{font-size:1.45rem;margin:44px 0 16px;font-weight:800;letter-spacing:-.01em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{display:block;background:var(--pn);border:2px solid var(--ln);padding:16px;color:inherit;text-decoration:none;box-shadow:4px 4px 0 var(--sh);transition:transform .1s,box-shadow .1s}
 a.card:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
-.card b{font-weight:800}.card span{color:var(--mu);font-size:.9rem;display:block}.card .sk+span{margin-top:8px}
+.card b{font-weight:800}.card>*+*{margin-top:10px}.card span{color:var(--mu);font-size:.95rem;display:block}
 .sk{display:flex;justify-content:space-between;align-items:center;gap:8px}.sk>.sk{justify-content:flex-start}.sk em{font-style:normal;font-weight:800}
-.blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0 8px}.blocks i{height:12px;background:color-mix(in srgb,var(--tx) 14%,transparent)}.blocks i.on{background:var(--ac);outline:1px solid var(--ln)}
+.blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.blocks i{height:12px;background:color-mix(in srgb,var(--tx) 14%,transparent)}.blocks i.on{background:var(--ac);outline:1px solid var(--ln)}
 .chip{background:var(--hl);color:#14172b!important;border:2px solid var(--ln);padding:0 8px;font-size:.78rem!important;font-weight:600;white-space:nowrap;display:inline-block!important}
-.tags{display:flex;flex-wrap:wrap;gap:8px}.tags i{font-style:normal;background:var(--pn);border:2px solid var(--ln);padding:2px 12px;font-size:.95rem}.card .tags{margin-top:10px}.card .tags i{font-size:.8rem;padding:0 8px}
-.th{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ln);margin-bottom:12px}.tl{width:28px;height:28px;border:2px solid var(--ln);object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags i{font-style:normal;background:var(--pn);border:2px solid var(--ln);padding:2px 12px;font-size:.95rem}.card .tags i{font-size:.8rem;padding:0 8px}
+.th{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ln)}.tl{width:28px;height:28px;border:2px solid var(--ln);object-fit:cover}
 .info{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:4px;color:var(--mu)}.info li::before{content:'■ ';color:var(--ac)}
 footer{margin-top:56px;padding-top:16px;border-top:2px solid var(--ln);color:var(--mu);font-size:.85rem}
 @media(max-width:760px){body{flex-direction:column}aside{position:sticky;z-index:5;height:auto;width:auto;padding:12px 16px;gap:8px;border-right:0;border-bottom:2px solid var(--ln)}
@@ -55,7 +55,7 @@ const team=o=>{const e=box(o),t=el('div','sk'),l=el('div','sk');if(o.logo)l.appe
 const grid=(a,f,w)=>add(el('div','grid'+(w?' wide':'')),...(a||[]).map(f));
 const T=D=>D.teams||[];
 const V={
- 0:()=>[el('h1',0,D.tagline),el('p','lead',D.about),(u=>{u.className='info';D.info.forEach(x=>u.append(el('li',0,x)));return u})(el('ul')),sec('Dự án nổi bật',grid((D.projects||[]).slice(0,3),proj,1)),sec('Team',tags(T(D).map(t=>t.name))),sec('Gaming',tags(D.gaming))],
+ 0:()=>[el('h1',0,D.tagline),el('p','lead',D.about),(u=>{u.className='info';D.info.forEach(x=>u.append(el('li',0,x)));return u})(el('ul')),sec('Dự án nổi bật',grid((D.projects||[]).slice(0,2),proj,1)),sec('Team',tags(T(D).map(t=>t.name))),sec('Gaming',tags(D.gaming))],
  1:()=>[el('h1',0,'Dự án'),grid(D.projects,proj,1)],
  2:()=>[el('h1',0,'Team ('+T(D).length+')'),grid(T(D),team,1)],
  3:()=>[el('h1',0,'Kỹ năng'),grid(D.skills,skill)],
