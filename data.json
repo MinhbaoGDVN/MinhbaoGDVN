@@ -13,6 +13,28 @@
     "Tham gia nhiều team",
     "Dùng Windows 10"
   ],
+  "stats": [
+    {
+      "label": "Dự án",
+      "value": 5,
+      "suffix": ""
+    },
+    {
+      "label": "Team",
+      "value": 2,
+      "suffix": ""
+    },
+    {
+      "label": "Discord Bot",
+      "value": 11,
+      "suffix": "+"
+    },
+    {
+      "label": "Kỹ năng",
+      "value": 11,
+      "suffix": ""
+    }
+  ],
   "skills": [
     {
       "name": "HTML",
