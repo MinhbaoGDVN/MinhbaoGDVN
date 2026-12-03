@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MinhbaoGDVN</title><meta name="description" content=""><meta name="theme-color" content="#5b8cff"><link rel="icon" href="favicon.jpg">
+<title>MinhbaoGDVN</title><meta name="description" content=""><meta name="theme-color" content="#5b8cff"><link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6e9f4;--pn:#fff;--ln:#14172b;--tx:#14172b;--mu:#555d7a;--ac:#5b8cff;--hl:#ffd23f;--sh:#14172b}
@@ -87,8 +87,9 @@ function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.
  const stats=add(el('div','stats'),...st.map(o=>{const d=el('div','stat'),n=el('b',0,'0');d.dataset.v=o.value;d.dataset.s=o.suffix||'';d.append(n,el('span',0,o.label));return d}));
  const info=el('ul','info');(D.info||[]).forEach(x=>info.append(el('li',0,x)));const ab=el('div'),ab2=el('div');
  add(ab,el('p',0,D.description||''));ab.firstChild.textContent=D.description||D.about;add(ab2,info,el('h3',0,'Gaming'),tags(D.gaming||[]));
- const ev=[...P.map(p=>({y:+p.year,t:p.name,s:p.desc})),...T.map(t=>({y:+t.since,t:t.name,s:(t.role||'Thành viên')+(t.desc?' - '+t.desc:'')}))].filter(e=>e.y).sort((a,b)=>b.y-a.y);
- const tl=el('ul','tmln');ev.forEach(e=>{const li=el('li');add(li,el('em',0,e.y),el('b',0,e.t),el('span',0,e.s||''));tl.append(li)});
+ const pd=v=>{v=String(v||'');const y=(v.match(/\d{4}/)||[])[0];if(!y)return null;const mo=(v.match(/(?:tháng|th|month)\s*\.?\s*(\d{1,2})/i)||v.match(/(\d{1,2})\s*[\/.\-]\s*\d{4}/)||v.match(/\d{4}\s*[\/.\-]\s*(\d{1,2})/)||[])[1];return{l:v.trim(),k:+y*100+(+mo||0)}};
+ const ev=[...P.map(p=>({d:pd(p.year),t:p.name,s:p.desc})),...T.map(t=>({d:pd(t.since),t:t.name,s:(t.role||'Thành viên')+(t.desc?' - '+t.desc:'')}))].filter(e=>e.d).sort((a,b)=>b.d.k-a.d.k);
+ const tl=el('ul','tmln');ev.forEach(e=>{const li=el('li');add(li,el('em',0,e.d.l),el('b',0,e.t),el('span',0,e.s||''));tl.append(li)});
  m.append(hero(),mq,sec('gioi-thieu','Giới thiệu',stats,add(el('div','two'),ab,ab2)),sec('du-an','Dự án',grid(P,proj,1)),...(ev.length?[sec('hanh-trinh','Hành trình',tl)]:[]),
   sec('team','Team ('+T.length+')',grid(T,team,1)),sec('ky-nang','Kỹ năng',grid(D.skills,skill)),
   sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,card)));
