@@ -5,13 +5,14 @@
   "team": "MBS Inc, The Skyline Team",
   "accent": "#5b8cff",
   "background": "background.webp",
-  "avatar": "favicon.png",
+  "avatar": "favicon.jpg",
   "about": "Xin chào, mình là Minh Bảo, lập trình viên ở Hồ Chí Minh. Mình thích làm game, plugin Minecraft, những công cụ nhỏ hữu ích và hơn 11 Discord Bot. Hiện mình cùng team MBS Inc xây dựng các project và học thêm mỗi ngày.",
   "info": [
     "Hồ Chí Minh, Việt Nam",
     "Lập trình viên cơ bản",
     "Tham gia nhiều team",
-    "Dùng Windows 10"
+    "Dùng Windows 10",
+    "Thích ăn pizza"
   ],
   "stats": [
     {
@@ -32,64 +33,69 @@
     {
       "label": "Kỹ năng",
       "value": 11,
-      "suffix": ""
+      "suffix": "+"
     }
   ],
   "skills": [
     {
       "name": "HTML",
-      "level": 70,
+      "level": 65,
       "desc": "Web cơ bản"
     },
     {
       "name": "JavaScript",
-      "level": 65,
+      "level": 43,
       "desc": "Làm web, script"
     },
     {
       "name": "Unity",
-      "level": 50,
+      "level": 51,
       "desc": "Làm game"
     },
     {
-      "name": "JavaMC",
-      "level": 60,
-      "desc": "Plugin Minecraft"
+      "name": "Java",
+      "level": 25,
+      "desc": "Minecraft"
     },
     {
       "name": "PaperMC",
-      "level": 55,
+      "level": 85,
       "desc": "Server plugin"
     },
     {
       "name": "Lua",
-      "level": 55,
+      "level": 13,
       "desc": "Roblox"
     },
     {
       "name": "C#",
-      "level": 50,
+      "level": 35,
       "desc": "Unity"
     },
     {
       "name": "Python",
-      "level": 50,
+      "level": 80,
       "desc": "Script, bot"
     },
     {
       "name": "CMD / PS",
-      "level": 60,
+      "level": 70,
       "desc": "Tự động hóa Windows"
     },
     {
       "name": "C++",
-      "level": 35,
+      "level": 30,
       "desc": "Đang học"
     },
     {
       "name": "VM",
-      "level": 60,
+      "level": 45,
       "desc": "Máy ảo, thử nghiệm"
+    },
+    {
+      "name": "Node.js",
+      "level": 95,
+      "desc": "Discord Bot"
     }
   ],
   "gaming": [
@@ -104,7 +110,7 @@
       "url": "https://github.com/MinhbaoGDVN/SpeedRClock",
       "image": "",
       "tag": "Công cụ",
-      "year": "2025",
+      "year": "Tháng 9 Năm 2025",
       "tech": [
         ".NET"
       ]
@@ -115,7 +121,7 @@
       "url": "https://minhbaogdvn.vercel.app",
       "image": "",
       "tag": "Đang chạy",
-      "year": "2026",
+      "year": "Tháng 8 Năm 2025",
       "tech": [
         "HTML",
         "JavaScript",
@@ -128,7 +134,7 @@
       "url": "https://mbquizvietnamese.vercel.app",
       "image": "",
       "tag": "Web",
-      "year": "2026",
+      "year": "Tháng 7 Năm 2026",
       "tech": [
         "HTML",
         "JavaScript"
@@ -140,7 +146,7 @@
       "url": "https://minhbaostudio.vercel.app",
       "image": "",
       "tag": "Team",
-      "year": "2026",
+      "year": "Tháng 8 Năm 2026",
       "tech": [
         "HTML",
         "JavaScript"
@@ -152,7 +158,7 @@
       "url": "https://mod-in.vercel.app",
       "image": "",
       "tag": "Tool",
-      "year": "2026",
+      "year": "Tháng 8 Năm 2026",
       "tech": [
         "Go"
       ]
@@ -186,8 +192,20 @@
       "url": ""
     },
     {
+      "label": "Server Discord",
+      "url": "discord.gg/wXP2R3uyRw"
+    },
+    {
       "label": "Website MBS Inc",
       "url": "https://minhbaostudio.vercel.app"
+    },
+    {
+      "label": "Spotify: MinhbaoGDVN",
+      "url": "https://open.spotify.com/user/31h6lu7twlwgffgiro7gllbhd264"
+    },
+    {
+      "label": "guns.lol: MinhbaoGDVN",
+      "url": "https://guns.lol/minhbaogdvn"
     }
   ],
   "contact": [
