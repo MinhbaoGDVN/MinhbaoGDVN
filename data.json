@@ -109,7 +109,7 @@
       "desc": "Đồng hồ bấm giờ dành cho speedrun.",
       "url": "https://github.com/MinhbaoGDVN/SpeedRClock",
       "image": "",
-      "tag": "Công cụ",
+      "tag": "App",
       "year": "Tháng 9 Năm 2025",
       "tech": [
         ".NET"
@@ -120,7 +120,7 @@
       "desc": "Trang thông tin cá nhân này.",
       "url": "https://minhbaogdvn.vercel.app",
       "image": "",
-      "tag": "Đang chạy",
+      "tag": "Web",
       "year": "Tháng 8 Năm 2025",
       "tech": [
         "HTML",
@@ -148,7 +148,7 @@
       "desc": "Website giới thiệu team MBS Inc.",
       "url": "https://minhbaostudio.vercel.app",
       "image": "",
-      "tag": "Team",
+      "tag": "Web",
       "year": "Tháng 8 Năm 2026",
       "tech": [
         "HTML",
@@ -162,7 +162,7 @@
       "desc": "Project tool cài mod nhanh cho Minecraft, mã nguồn mở.",
       "url": "https://mod-in.vercel.app",
       "image": "",
-      "tag": "Tool",
+      "tag": "App",
       "year": "Tháng 8 Năm 2026",
       "tech": [
         "Go"
