@@ -10,6 +10,8 @@
   "info": [
     "Hồ Chí Minh, Việt Nam",
     "Lập trình viên cơ bản",
+    "Discord Bot Developer",
+    "Discord Moderator",
     "Tham gia nhiều team",
     "Dùng Windows 10",
     "Thích ăn pizza"
@@ -17,8 +19,8 @@
   "stats": [
     {
       "label": "Dự án",
-      "value": 5,
-      "suffix": ""
+      "value": 7,
+      "suffix": "+"
     },
     {
       "label": "Team",
@@ -33,6 +35,11 @@
     {
       "label": "Kỹ năng",
       "value": 11,
+      "suffix": "+"
+    },
+    {
+      "label": "Server Discord Quản Lý",
+      "value": 13,
       "suffix": "+"
     }
   ],
