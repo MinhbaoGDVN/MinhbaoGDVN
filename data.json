@@ -39,63 +39,73 @@
   "skills": [
     {
       "name": "HTML",
-      "level": 65,
-      "desc": "Web cơ bản"
+      "level": 71,
+      "desc": "Web cơ bản, chơi game."
     },
     {
       "name": "JavaScript",
       "level": 43,
-      "desc": "Làm web, script"
+      "desc": "Làm web, script, game."
     },
     {
       "name": "Unity",
       "level": 51,
-      "desc": "Làm game"
+      "desc": "Làm game (ít xài)."
     },
     {
       "name": "Java",
-      "level": 25,
-      "desc": "Minecraft"
+      "level": 28,
+      "desc": "Minecraft, Mod."
     },
     {
       "name": "PaperMC",
-      "level": 85,
-      "desc": "Server plugin"
+      "level": 84,
+      "desc": "Server plugin, chạy server."
     },
     {
       "name": "Lua",
       "level": 13,
-      "desc": "Roblox"
+      "desc": "Roblox code, chả bao giờ làm."
     },
     {
       "name": "C#",
-      "level": 35,
-      "desc": "Unity"
+      "level": 37,
+      "desc": "Unity và .NET."
     },
     {
       "name": "Python",
-      "level": 80,
-      "desc": "Script, bot"
+      "level": 78,
+      "desc": "Script, Discord Bot, game."
     },
     {
       "name": "CMD / PS",
-      "level": 70,
-      "desc": "Tự động hóa Windows"
+      "level": 76,
+      "desc": "Tự động hóa Windows."
     },
     {
       "name": "C++",
-      "level": 30,
-      "desc": "Đang học"
+      "level": 27,
+      "desc": "Làm game (ít xài)."
     },
     {
       "name": "VM",
-      "level": 45,
-      "desc": "Máy ảo, thử nghiệm"
+      "level": 54,
+      "desc": "Máy ảo, thử nghiệm."
     },
     {
       "name": "Node.js",
-      "level": 95,
-      "desc": "Discord Bot"
+      "level": 97,
+      "desc": "Discord Bot."
+    },
+    {
+      "name": "Rust",
+      "level": 58,
+      "desc": "Làm game, app."
+    },
+    {
+      "name": "Go",
+      "level": 33,
+      "desc": "Làm app."
     }
   ],
   "gaming": [
