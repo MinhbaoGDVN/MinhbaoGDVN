@@ -12,17 +12,61 @@
     "Sử dụng Win 10"
   ],
   "skills": [
-    "HTML",
-    "JavaScript",
-    "Unity",
-    "JavaMC",
-    "PaperMC",
-    "Lua",
-    "C#",
-    "Python",
-    "CMD / PS",
-    "C++",
-    "VM"
+    {
+      "name": "HTML",
+      "level": 70,
+      "desc": "Web cơ bản"
+    },
+    {
+      "name": "JavaScript",
+      "level": 65,
+      "desc": "Làm web, script"
+    },
+    {
+      "name": "Unity",
+      "level": 50,
+      "desc": "Làm game"
+    },
+    {
+      "name": "JavaMC",
+      "level": 60,
+      "desc": "Plugin Minecraft"
+    },
+    {
+      "name": "PaperMC",
+      "level": 55,
+      "desc": "Server plugin"
+    },
+    {
+      "name": "Lua",
+      "level": 55,
+      "desc": "Roblox"
+    },
+    {
+      "name": "C#",
+      "level": 50,
+      "desc": "Unity"
+    },
+    {
+      "name": "Python",
+      "level": 50,
+      "desc": "Script, bot"
+    },
+    {
+      "name": "CMD / PS",
+      "level": 60,
+      "desc": "Tự động hóa Windows"
+    },
+    {
+      "name": "C++",
+      "level": 35,
+      "desc": "Đang học"
+    },
+    {
+      "name": "VM",
+      "level": 60,
+      "desc": "Máy ảo, thử nghiệm"
+    }
   ],
   "gaming": [
     "MC Bedwars",
@@ -34,31 +78,50 @@
       "name": "SpeedRClock",
       "desc": "",
       "url": "",
-      "image": ""
+      "image": "",
+      "tag": "",
+      "year": "",
+      "tech": []
     },
     {
       "name": "This page",
       "desc": "Trang thông tin cá nhân này.",
       "url": "https://minhbaogdvn.vercel.app",
-      "image": ""
+      "image": "",
+      "tag": "Đang chạy",
+      "year": "2026",
+      "tech": [
+        "HTML",
+        "JavaScript",
+        "Vercel"
+      ]
     },
     {
       "name": "MB Quiz Vietnamese",
       "desc": "",
       "url": "",
-      "image": ""
+      "image": "",
+      "tag": "",
+      "year": "",
+      "tech": []
     },
     {
       "name": "MBS Inc Website",
       "desc": "",
       "url": "",
-      "image": ""
+      "image": "",
+      "tag": "",
+      "year": "",
+      "tech": []
     },
     {
       "name": "ModIn",
       "desc": "",
       "url": "",
-      "image": ""
+      "image": "",
+      "tag": "",
+      "year": "",
+      "tech": []
     }
   ],
   "links": [

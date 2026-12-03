@@ -35,18 +35,18 @@ const enc=s=>btoa(unescape(encodeURIComponent(s)));
 const mk=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 function input(o,k,box){const v=o[k];box.append(mk('label',k));
  const long=Array.isArray(v)||k=='about';const i=mk(long?'textarea':'input');
- if(k=='accent')i.type='color';
+ if(k=='accent')i.type='color';if(typeof v=='number')i.type='number';
  i.value=Array.isArray(v)?v.join('\n'):v;
- i.oninput=()=>o[k]=Array.isArray(v)?i.value.split('\n').map(s=>s.trim()).filter(Boolean):i.value;
+ i.oninput=()=>o[k]=Array.isArray(v)?i.value.split('\n').map(s=>s.trim()).filter(Boolean):typeof v=='number'?Number(i.value):i.value;
  box.append(i)}
 function list(o,k,box){box.append(mk('h3',k));const wrap=mk('div');box.append(wrap);
- const draw=()=>{wrap.replaceChildren();o[k].forEach((it,n)=>{const f=mk('fieldset');
+ const draw=()=>{wrap.replaceChildren();o[k].forEach((it,n)=>{const f=mk('fieldset');f.append(mk('legend',it.name||it.label||'(mới)'));
   Object.keys(it).forEach(p=>input(it,p,f));
   const r=mk('div');r.className='row';
   const up=mk('button','↑');up.onclick=()=>{if(n){[o[k][n-1],o[k][n]]=[o[k][n],o[k][n-1]];draw()}};
   const del=mk('button','Xóa');del.onclick=()=>{o[k].splice(n,1);draw()};
   r.append(up,del);f.append(r);wrap.append(f)});
-  const add=mk('button','+ Thêm');add.onclick=()=>{const t={};Object.keys(o[k][0]||{name:'',url:''}).forEach(p=>t[p]='');o[k].push(t);draw()};
+  const add=mk('button','+ Thêm');add.onclick=()=>{const t={},s=o[k][0]||{name:'',url:''};Object.keys(s).forEach(p=>t[p]=Array.isArray(s[p])?[]:typeof s[p]=='number'?0:'');o[k].push(t);draw()};
   wrap.append(add)};draw()}
 function render(){const f=$('#form');f.replaceChildren();
  Object.keys(data).forEach(k=>{const v=data[k];
