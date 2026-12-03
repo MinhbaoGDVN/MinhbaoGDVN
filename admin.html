@@ -76,7 +76,11 @@ async function load(){$('#err').textContent='';localStorage.repo=$('#repo').valu
 $('#repo').value=localStorage.repo||'MinhbaoGDVN/MinhbaoGDVN';$('#tok').value=localStorage.tok||'';
 $('#load').onclick=load;$('#out').onclick=()=>{delete localStorage.tok;location.reload()};
 async function save(){say('Đang lưu...');const r=await api('PUT',{message:'update data via admin',branch:'main',sha,content:enc(JSON.stringify(data,null,2)+'\n')});
- if(!r.ok){say('Lỗi '+r.status+(r.status==409?': dữ liệu đã đổi, tải lại trang rồi sửa lại':''));return}
+ if(r.status==409){const g=await api('GET');if(g.ok){const j=await g.json();
+  if(confirm('data.json trên GitHub đã đổi từ lúc bạn mở trang.\nGhi đè bằng bản bạn đang sửa? (trường mới chỉ có trên GitHub sẽ được giữ lại)')){
+   const cur=JSON.parse(dec(j.content));for(const k in cur)if(!(k in data))data[k]=cur[k];sha=j.sha;return save()}}
+  say('Chưa lưu: GitHub đã có bản mới hơn');return}
+ if(!r.ok){say('Lỗi '+r.status);return}
  sha=(await r.json()).content.sha;dirty=0;say('Đã lưu. Vercel deploy mất khoảng 30 giây.')}
 $('#save').onclick=save;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='s'&&!$('#app').hidden){e.preventDefault();save()}});

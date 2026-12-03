@@ -42,7 +42,7 @@ const add=(p,...k)=>(k.forEach(x=>p.append(x)),p);
 const img=(s,c)=>{const i=el('img',c);i.src=s;i.alt='';i.loading='lazy';return i};
 const tags=a=>add(el('div','tags'),...a.map(x=>el('i',0,x)));
 const sec=(t,n)=>add(el('div'),el('h2',0,t),n);
-const lk=(o,e)=>{if(o.url){e.href=o.url;e.target='_blank';e.rel='noopener'}return e};
+const lk=(o,e)=>{if(o.url){e.href=/^([a-z]+:|#|\/|\.)/i.test(o.url)?o.url:'https://'+o.url;e.target='_blank';e.rel='noopener'}return e};
 const box=o=>lk(o,o.url?el('a','card'):el('div','card'));
 const card=o=>{const e=box(o);if(o.image)e.append(img(o.image,'th'));e.append(el('b',0,o.name||o.label));if(o.desc)e.append(el('span',0,o.desc));return e};
 const skill=o=>{if(typeof o=='string')o={name:o};const c=el('div','card'),t=el('div','sk');t.append(el('b',0,o.name));

@@ -2,11 +2,11 @@
   "name": "MinhbaoGDVN",
   "tagline": "Developer • Gamer • Builder",
   "description": "Trang thông tin cá nhân của MinhbaoGDVN: dự án, team, kỹ năng và liên hệ.",
-  "team": "MBS Inc",
+  "team": "MBS Inc, The Skyline Team",
   "accent": "#5b8cff",
   "background": "background.webp",
   "avatar": "favicon.png",
-  "about": "Xin chào, mình là Minh Bảo, lập trình viên ở Hồ Chí Minh. Mình thích làm game, plugin Minecraft và những công cụ nhỏ hữu ích. Hiện mình cùng team MBS Inc xây dựng các project và học thêm mỗi ngày.",
+  "about": "Xin chào, mình là Minh Bảo, lập trình viên ở Hồ Chí Minh. Mình thích làm game, plugin Minecraft, những công cụ nhỏ hữu ích và hơn 11 Discord Bot. Hiện mình cùng team MBS Inc xây dựng các project và học thêm mỗi ngày.",
   "info": [
     "Hồ Chí Minh, Việt Nam",
     "Lập trình viên cơ bản",
@@ -79,15 +79,17 @@
     {
       "name": "SpeedRClock",
       "desc": "Đồng hồ bấm giờ dành cho speedrun.",
-      "url": "",
+      "url": "https://github.com/MinhbaoGDVN/SpeedRClock",
       "image": "",
       "tag": "Công cụ",
-      "year": "",
-      "tech": []
+      "year": "2025",
+      "tech": [
+        ".NET"
+      ]
     },
     {
       "name": "This page",
-      "desc": "Trang thông tin cá nhân này, chỉnh nội dung qua trang admin.",
+      "desc": "Trang thông tin cá nhân này.",
       "url": "https://minhbaogdvn.vercel.app",
       "image": "",
       "tag": "Đang chạy",
@@ -100,11 +102,11 @@
     },
     {
       "name": "MB Quiz Vietnamese",
-      "desc": "Bộ câu hỏi trắc nghiệm tiếng Việt.",
-      "url": "",
+      "desc": "Trò chơi về Tiếng Việt đơn giản.",
+      "url": "https://mbquizvietnamese.vercel.app",
       "image": "",
       "tag": "Web",
-      "year": "",
+      "year": "2026",
       "tech": [
         "HTML",
         "JavaScript"
@@ -113,10 +115,10 @@
     {
       "name": "MBS Inc Website",
       "desc": "Website giới thiệu team MBS Inc.",
-      "url": "",
+      "url": "https://minhbaostudio.vercel.app",
       "image": "",
       "tag": "Team",
-      "year": "",
+      "year": "2026",
       "tech": [
         "HTML",
         "JavaScript"
@@ -124,21 +126,31 @@
     },
     {
       "name": "ModIn",
-      "desc": "Project mod của team, đang phát triển.",
-      "url": "",
+      "desc": "Project tool cài mod nhanh cho Minecraft, mã nguồn mở.",
+      "url": "https://mod-in.vercel.app",
       "image": "",
-      "tag": "Mod",
-      "year": "",
-      "tech": []
+      "tag": "Tool",
+      "year": "2026",
+      "tech": [
+        "Go"
+      ]
     }
   ],
   "teams": [
     {
       "name": "MBS Inc",
-      "role": "Thành viên",
-      "desc": "Team chính, làm project và website chung.",
-      "since": "",
-      "url": "",
+      "role": "Owner",
+      "desc": "Team hỗ trợ, hiện tại không hoạt động.",
+      "since": "2025",
+      "url": "https://minhbaostudio.vercel.app",
+      "logo": ""
+    },
+    {
+      "name": "The Skyline Team",
+      "role": "Owner",
+      "desc": "Team làm game The Skyline.",
+      "since": "2026",
+      "url": "https://theskyline-game.vercel.app",
       "logo": ""
     }
   ],
@@ -153,7 +165,7 @@
     },
     {
       "label": "Website MBS Inc",
-      "url": ""
+      "url": "https://minhbaostudio.vercel.app"
     }
   ],
   "contact": [
