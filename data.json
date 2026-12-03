@@ -124,6 +124,7 @@
       "year": "Tháng 8 Năm 2025",
       "tech": [
         "HTML",
+        "CSS",
         "JavaScript",
         "Vercel"
       ]
@@ -137,7 +138,9 @@
       "year": "Tháng 7 Năm 2026",
       "tech": [
         "HTML",
-        "JavaScript"
+        "CSS",
+        "JavaScript",
+        "Vercel"
       ]
     },
     {
@@ -149,7 +152,9 @@
       "year": "Tháng 8 Năm 2026",
       "tech": [
         "HTML",
-        "JavaScript"
+        "CSS",
+        "JavaScript",
+        "Vercel"
       ]
     },
     {
@@ -161,6 +166,32 @@
       "year": "Tháng 8 Năm 2026",
       "tech": [
         "Go"
+      ]
+    },
+    {
+      "name": "The Skyline",
+      "desc": "Game giả lập, lái xe, 3D giống GTA viết 100% bằng Rust.",
+      "url": "theskyline-game.vercel.app",
+      "image": "",
+      "tag": "Game",
+      "year": "Tháng 11 Năm 2026",
+      "tech": [
+        "Rust",
+        "Macroquad 3D"
+      ]
+    },
+    {
+      "name": "Đếm Ngược VN",
+      "desc": "Đếm ngược các sự kiện lớn.",
+      "url": "https://demnguoc-vietnam.vercel.app/",
+      "image": "",
+      "tag": "Web",
+      "year": "Tháng 11 Năm 2026",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vercel"
       ]
     }
   ],
