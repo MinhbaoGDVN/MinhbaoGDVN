@@ -219,7 +219,7 @@
       "desc": "Team hỗ trợ, hiện tại không hoạt động.",
       "since": "Tháng 8 Năm 2025",
       "url": "https://minhbaostudio.vercel.app",
-      "logo": ""
+      "logo": "mbs.png"
     },
     {
       "name": "The Skyline Team",
@@ -227,7 +227,7 @@
       "desc": "Team làm game The Skyline.",
       "since": "Tháng 11 Năm 2026",
       "url": "https://theskyline-game.vercel.app",
-      "logo": ""
+      "logo": "theskyline.png"
     }
   ],
   "music": [
