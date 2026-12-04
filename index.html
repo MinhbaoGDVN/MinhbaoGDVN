@@ -5,8 +5,8 @@
 <link rel="canonical" href="https://minhbaogdvn.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MinhbaoGDVN"><meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="MinhbaoGDVN - Developer • Gamer • Builder"><meta property="og:description" content="Lập trình viên ở Hồ Chí Minh: Discord Bot, game, plugin Minecraft và công cụ nhỏ. Team MBS Inc, The Skyline Team."><meta property="og:url" content="https://minhbaogdvn.vercel.app/">
-<meta property="og:image" content="https://minhbaogdvn.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MinhbaoGDVN - Developer, Gamer, Builder">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MinhbaoGDVN - Developer • Gamer • Builder"><meta name="twitter:description" content="Lập trình viên ở Hồ Chí Minh: Discord Bot, game, plugin Minecraft và công cụ nhỏ. Team MBS Inc, The Skyline Team."><meta name="twitter:image" content="https://minhbaogdvn.vercel.app/og.png"><link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://minhbaogdvn.vercel.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MinhbaoGDVN - Developer, Gamer, Builder">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MinhbaoGDVN - Developer • Gamer • Builder"><meta name="twitter:description" content="Lập trình viên ở Hồ Chí Minh: Discord Bot, game, plugin Minecraft và công cụ nhỏ. Team MBS Inc, The Skyline Team."><meta name="twitter:image" content="https://minhbaogdvn.vercel.app/assets/og.png"><link rel="icon" href="assets/favicon.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6e9f4;--pn:#fff;--ln:#14172b;--tx:#14172b;--mu:#555d7a;--ac:#5b8cff;--hl:#ffd23f;--sh:#14172b}
@@ -72,17 +72,18 @@ footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid 
 const SEC=[['gioi-thieu','Giới thiệu'],['du-an','Dự án'],['hanh-trinh','Hành trình'],['team','Team'],['ky-nang','Kỹ năng'],['am-nhac','Âm nhạc'],['lien-he','Liên hệ']];let D;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const add=(p,...k)=>(k.forEach(x=>p.append(x)),p);
+const A=(p,d)=>!p?'':/^([a-z]+:|\/|assets\/)/i.test(p)?p:'assets/'+(/\//.test(p)||!d?'':d+'/')+p;
 const img=(s,c)=>{const i=el('img',c);i.src=s;i.alt='';i.loading='lazy';return i};
 const tags=a=>add(el('div','tags'),...a.map(x=>el('i',0,x)));
 const lk=(o,e)=>{if(o.url){e.href=/^([a-z]+:|#|\/|\.)/i.test(o.url)?o.url:'https://'+o.url;e.target='_blank';e.rel='noopener'}return e};
 const box=o=>lk(o,o.url?el('a','card'):el('div','card'));
-const card=o=>{const e=box(o);if(o.image)e.append(img(o.image,'th'));e.append(el('b',0,o.name||o.label));if(o.desc)e.append(el('span',0,o.desc));return e};
+const card=o=>{const e=box(o);if(o.image)e.append(img(A(o.image),'th'));e.append(el('b',0,o.name||o.label));if(o.desc)e.append(el('span',0,o.desc));return e};
 const skill=o=>{if(typeof o=='string')o={name:o};const c=el('div','card'),t=el('div','sk');t.append(el('b',0,o.name));
  if(o.level!=null){t.append(el('em',0,o.level+'%'));const m=el('div','blocks'),n=Math.round((+o.level||0)/10);for(let i=0;i<10;i++){const b=el('i',i<n?'on':'');b.style.setProperty('--k',i);m.append(b)}add(c,t,m)}else c.append(t);
  if(o.desc)c.append(el('span',0,o.desc));return c};
-const proj=o=>{const e=box(o);if(o.image)e.append(img(o.image,'th'));const t=el('div','sk');t.append(el('b',0,o.name));if(o.tag)t.append(el('span','chip',o.tag));e.append(t);
+const proj=o=>{const e=box(o);if(o.image)e.append(img(A(o.image,'projects'),'th'));const t=el('div','sk');t.append(el('b',0,o.name));if(o.tag)t.append(el('span','chip',o.tag));e.append(t);
  if(o.desc)e.append(el('span',0,o.desc));if(Array.isArray(o.tech)&&o.tech.length)e.append(tags(o.tech));if(o.year)e.append(el('span',0,o.year));return e};
-const team=o=>{const e=box(o),t=el('div','sk'),l=el('div','sk');if(o.logo)l.append(img(o.logo,'tl'));l.append(el('b',0,o.name));t.append(l);if(o.role)t.append(el('span','chip',o.role));e.append(t);
+const team=o=>{const e=box(o),t=el('div','sk'),l=el('div','sk');if(o.logo)l.append(img(A(o.logo,'teams'),'tl'));l.append(el('b',0,o.name));t.append(l);if(o.role)t.append(el('span','chip',o.role));e.append(t);
  if(o.desc)e.append(el('span',0,o.desc));if(o.since)e.append(el('span',0,'Từ '+o.since));return e};
 const emb=u=>{u=String(u||'');let m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist|episode|show)\/(\w+)/);
  if(m)return{s:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?theme=0',h:/^(track|episode)$/.test(m[1])?152:352};
@@ -99,7 +100,7 @@ function hero(){const s=el('section','hero'),w=el('div','wrap hero-in'),L=el('di
  const h=el('h1');h.setAttribute('aria-label',D.name);[...D.name].forEach((c,i)=>{const p=el('span',0,c);p.style.setProperty('--d',i);h.append(p)});
  const r=el('p','role'),rs=el('span',0,roles[0]||'');r.append(rs);let n=0;if(roles.length>1)setInterval(()=>{rs.textContent=roles[++n%roles.length];rs.style.animation='none';void rs.offsetWidth;rs.style.animation=''},2200);
  const b1=el('a','btn p','Xem dự án');b1.href='#du-an';const b2=el('a','btn','Liên hệ');b2.href='#lien-he';
- add(L,el('p','hi',D.team||'Xin chào'),h,r,el('p','lead',D.about),b1,b2);w.append(L);if(D.avatar)w.append(img(D.avatar,'hav'));s.append(w);return s}
+ add(L,el('p','hi',D.team||'Xin chào'),h,r,el('p','lead',D.about),b1,b2);w.append(L);if(D.avatar)w.append(img(A(D.avatar),'hav'));s.append(w);return s}
 function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.teams||[];
  const st=D.stats&&D.stats.length?D.stats:[{label:'Dự án',value:P.length},{label:'Team',value:T.length},{label:'Kỹ năng',value:sk.length}];
  const mq=el('div','mq'),tr=el('div','track');[...sk,...sk,...sk,...sk].forEach(x=>tr.append(el('span',0,x)));mq.append(tr);
@@ -122,9 +123,9 @@ function motion(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isI
  document.querySelectorAll('.sec').forEach(s=>so.observe(s))}
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
  document.documentElement.style.setProperty('--ac',d.accent||'#5b8cff');
- if(d.background)document.body.style.setProperty('--bgimg','url("'+encodeURI(d.background)+'")');
+ if(d.background)document.body.style.setProperty('--bgimg','url("'+encodeURI(A(d.background))+'")');
  document.title=d.name;document.querySelector('meta[name=description]').content=d.description||d.tagline||'';
- if(d.avatar)br.append(img(d.avatar,'lg'));br.append(el('span',0,d.name));ft.textContent=d.footer||'';
+ if(d.avatar)br.append(img(A(d.avatar),'lg'));document.querySelector('link[rel=icon]').href=A(d.avatar);br.append(el('span',0,d.name));ft.textContent=d.footer||'';
  SEC.filter(([id])=>id!='am-nhac'||(d.music&&d.music.length)).forEach(([id,t])=>{const a=el('a',0,t);a.href='#'+id;nav.append(a)});build();motion()})
  .catch(e=>{m.textContent='Không tải được data.json';console.error(e)});
 </script></body></html>
