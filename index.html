@@ -48,7 +48,8 @@ a.card:hover,a.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var
 .chip{background:var(--hl);color:#14172b!important;border:2px solid var(--ln);padding:0 8px;font-size:.78rem!important;font-weight:600;white-space:nowrap;display:inline-block!important}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags i{font-style:normal;background:var(--pn);border:2px solid var(--ln);padding:2px 12px;font-size:.95rem}.card .tags i{font-size:.8rem;padding:0 8px}
 .th{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ln)}.tl{width:28px;height:28px;border:2px solid var(--ln);object-fit:cover}
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}.two p{font-size:1.2rem;margin:0}.info{list-style:none;padding:0;margin:0;display:grid;gap:8px}.info li::before{content:'■ ';color:var(--ac)}h3{margin:28px 0 12px;font-size:1.2rem}.two h3{margin-top:0}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}.two p{font-size:1.2rem;margin:0}.info{list-style:none;padding:0;margin:0;display:grid;gap:8px}.info li::before{content:'■ ';color:var(--ac)}iframe.em{width:100%;border:0;display:block;border-radius:8px}iframe.yt{aspect-ratio:16/9;height:auto}.card a:not(.btn){word-break:break-all}
+h3{margin:28px 0 12px;font-size:1.2rem}.two h3{margin-top:0}
 .tmln{list-style:none;margin:0;padding:0 0 0 28px;border-left:4px solid var(--ln)}.tmln li{position:relative;padding:0 0 28px}.tmln li::before{content:'';position:absolute;left:-40px;top:6px;width:18px;height:18px;background:var(--ac);border:3px solid var(--ln)}
 .tmln em{font:600 1.4rem 'Pixelify Sans',sans-serif;font-style:normal;color:var(--ac)}.tmln b{display:block}.tmln span{color:var(--mu)}
 footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid var(--ln);background:var(--pn)}
@@ -63,7 +64,7 @@ footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid 
 <header><div class="bar"><a class="brand" href="#top" id="br"></a><nav id="nav"></nav></div></header>
 <main id="m"></main><footer id="ft"></footer>
 <script>
-const SEC=[['gioi-thieu','Giới thiệu'],['du-an','Dự án'],['hanh-trinh','Hành trình'],['team','Team'],['ky-nang','Kỹ năng'],['lien-he','Liên hệ']];let D;
+const SEC=[['gioi-thieu','Giới thiệu'],['du-an','Dự án'],['hanh-trinh','Hành trình'],['team','Team'],['ky-nang','Kỹ năng'],['am-nhac','Âm nhạc'],['lien-he','Liên hệ']];let D;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const add=(p,...k)=>(k.forEach(x=>p.append(x)),p);
 const img=(s,c)=>{const i=el('img',c);i.src=s;i.alt='';i.loading='lazy';return i};
@@ -78,6 +79,14 @@ const proj=o=>{const e=box(o);if(o.image)e.append(img(o.image,'th'));const t=el(
  if(o.desc)e.append(el('span',0,o.desc));if(Array.isArray(o.tech)&&o.tech.length)e.append(tags(o.tech));if(o.year)e.append(el('span',0,o.year));return e};
 const team=o=>{const e=box(o),t=el('div','sk'),l=el('div','sk');if(o.logo)l.append(img(o.logo,'tl'));l.append(el('b',0,o.name));t.append(l);if(o.role)t.append(el('span','chip',o.role));e.append(t);
  if(o.desc)e.append(el('span',0,o.desc));if(o.since)e.append(el('span',0,'Từ '+o.since));return e};
+const emb=u=>{u=String(u||'');let m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist|episode|show)\/(\w+)/);
+ if(m)return{s:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?theme=0',h:/^(track|episode)$/.test(m[1])?152:352};
+ if(/youtu/.test(u)){const l=u.match(/[?&]list=([\w-]+)/),v=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+  if(v)return{s:'https://www.youtube.com/embed/'+v[1]+(l?'?list='+l[1]:''),y:1};if(l)return{s:'https://www.youtube.com/embed/videoseries?list='+l[1],y:1}}
+ return null};
+const music=o=>{const c=el('div','card'),e=emb(o.url);c.append(el('b',0,o.name||o.title||'Nhạc'));
+ if(!e){const a=el('a',0,o.url);lk(o,a);c.append(a);return c}
+ const f=el('iframe','em'+(e.y?' yt':''));f.src=e.s;f.loading='lazy';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.title=o.name||'Nhạc';if(!e.y)f.height=e.h;c.append(f);return c};
 const grid=(a,f,w,x)=>add(el('div','grid'+(w?' wide':'')+(x?' '+x:'')),...(a||[]).map(f));
 const sec=(id,t,...k)=>{const s=el('section','sec'),w=el('div','wrap'),h=el('div','rv');s.id=id;h.append(el('h2',0,t));w.append(h,...k);s.append(w);return s};
 function hero(){const s=el('section','hero'),w=el('div','wrap hero-in'),L=el('div'),roles=(D.tagline||'').split('•').map(x=>x.trim()).filter(Boolean);s.id='top';
@@ -97,7 +106,7 @@ function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.
  const tl=el('ul','tmln');ev.forEach(e=>{const li=el('li');add(li,el('em',0,e.d.l),el('b',0,e.t),el('span',0,e.s||''));tl.append(li)});
  m.append(hero(),mq,sec('gioi-thieu','Giới thiệu',stats,add(el('div','two'),ab,ab2)),sec('du-an','Dự án',grid(P,proj,1)),...(ev.length?[sec('hanh-trinh','Hành trình',tl)]:[]),
   sec('team','Team ('+T.length+')',grid(T,team,1)),sec('ky-nang','Kỹ năng',grid(D.skills,skill,0,'sg')),
-  sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,card)));
+  ...(D.music&&D.music.length?[sec('am-nhac','Âm nhạc',grid(D.music,music,1))]:[]),sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,card)));
  m.querySelector('#gioi-thieu .two').style.marginTop='48px';
  m.querySelectorAll('.card,.stat,.tmln li,.info li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms'})}
 function count(e){const to=+e.dataset.v||0,n=e.querySelector('b').firstChild,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-k,3)))+(k==1?e.dataset.s:'');if(k<1)requestAnimationFrame(f)})(t0)}
@@ -111,6 +120,6 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
  if(d.background)document.body.style.setProperty('--bgimg','url("'+encodeURI(d.background)+'")');
  document.title=d.name;document.querySelector('meta[name=description]').content=d.description||d.tagline||'';
  if(d.avatar)br.append(img(d.avatar,'lg'));br.append(el('span',0,d.name));ft.textContent=d.footer||'';
- SEC.forEach(([id,t])=>{const a=el('a',0,t);a.href='#'+id;nav.append(a)});build();motion()})
+ SEC.filter(([id])=>id!='am-nhac'||(d.music&&d.music.length)).forEach(([id,t])=>{const a=el('a',0,t);a.href='#'+id;nav.append(a)});build();motion()})
  .catch(e=>{m.textContent='Không tải được data.json';console.error(e)});
 </script></body></html>
