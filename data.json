@@ -150,7 +150,7 @@
       "name": "MB Quiz Vietnamese",
       "desc": "Trò chơi về Tiếng Việt đơn giản.",
       "url": "https://mbquizvietnamese.vercel.app",
-      "image": "",
+      "image": "mbquizvietnamese.png",
       "tag": "Web",
       "year": "Tháng 7 Năm 2026",
       "tech": [
@@ -178,7 +178,7 @@
       "name": "ModIn",
       "desc": "Project tool cài mod nhanh cho Minecraft, mã nguồn mở.",
       "url": "https://mod-in.vercel.app",
-      "image": "",
+      "image": "modin.png",
       "tag": "App",
       "year": "Tháng 8 Năm 2026",
       "tech": [
@@ -189,7 +189,7 @@
       "name": "The Skyline",
       "desc": "Game giả lập, lái xe, 3D giống GTA viết 100% bằng Rust.",
       "url": "theskyline-game.vercel.app",
-      "image": "",
+      "image": "theskyline.png",
       "tag": "Game",
       "year": "Tháng 11 Năm 2026",
       "tech": [
