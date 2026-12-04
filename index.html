@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MinhbaoGDVN</title><meta name="description" content=""><meta name="theme-color" content="#5b8cff"><link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ nav a:hover{border-color:var(--hl)}nav a.on{border-color:var(--ac)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) rotate(-2deg)}to{opacity:1;transform:none}}
 .lead{max-width:56ch;font-size:1.15rem;margin:0 0 28px}
 .btn{display:inline-block;padding:10px 20px;border:2px solid var(--ln);background:var(--pn);color:var(--tx);font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--sh);margin:0 12px 12px 0;transition:transform .1s,box-shadow .1s}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.btn.p{background:var(--ac);color:#0b0e1f}
+.btn:hover,.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.btn.p{background:var(--ac);color:#0b0e1f}
 .hav{width:230px;height:230px;object-fit:cover;border:3px solid var(--ln);box-shadow:10px 10px 0 var(--sh);background:var(--pn);animation:flo 5s ease-in-out infinite}
 @keyframes flo{50%{transform:translateY(-14px) rotate(2deg)}}
 .mq{overflow:hidden;border-block:2px solid var(--ln);background:var(--hl);color:#14172b;font-weight:800}.track{display:flex;width:max-content;animation:mq 32s linear infinite}
@@ -42,7 +42,7 @@ h2::after{content:'';display:block;height:8px;width:0;background:var(--hl);borde
 .stat{background:var(--pn);border:2px solid var(--ln);box-shadow:4px 4px 0 var(--sh);padding:20px}.stat b{display:block;font:600 3rem/1 'Pixelify Sans',sans-serif;color:var(--ac)}.stat span{color:var(--mu);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{display:block;background:var(--pn);border:2px solid var(--ln);padding:18px;color:inherit;text-decoration:none;box-shadow:4px 4px 0 var(--sh);transition:transform .1s,box-shadow .1s}
-a.card:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.card>*+*{margin-top:10px}.card b{font-weight:800}.card span{color:var(--mu);font-size:.95rem;display:block}
+a.card:hover,a.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.card>*+*{margin-top:10px}.card b{font-weight:800}.card span{color:var(--mu);font-size:.95rem;display:block}
 .sk{display:flex;justify-content:space-between;align-items:center;gap:8px}.sk>.sk{justify-content:flex-start}.sk em{font-style:normal;font-weight:800}
 .blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.blocks i{height:12px;background:color-mix(in srgb,var(--tx) 14%,transparent);transition:background .3s calc(var(--k)*80ms)}.go .blocks i.on{background:var(--ac);outline:1px solid var(--ln)}
 .chip{background:var(--hl);color:#14172b!important;border:2px solid var(--ln);padding:0 8px;font-size:.78rem!important;font-weight:600;white-space:nowrap;display:inline-block!important}
@@ -52,7 +52,12 @@ a.card:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.card>*
 .tmln{list-style:none;margin:0;padding:0 0 0 28px;border-left:4px solid var(--ln)}.tmln li{position:relative;padding:0 0 28px}.tmln li::before{content:'';position:absolute;left:-40px;top:6px;width:18px;height:18px;background:var(--ac);border:3px solid var(--ln)}
 .tmln em{font:600 1.4rem 'Pixelify Sans',sans-serif;font-style:normal;color:var(--ac)}.tmln b{display:block}.tmln span{color:var(--mu)}
 footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid var(--ln);background:var(--pn)}
-@media(max-width:760px){.two{grid-template-columns:1fr}.hav{width:140px;height:140px}.sec{padding:64px 0}.bar{gap:8px}.brand span{display:none}}
+@media(max-width:760px){.wrap,.bar{padding-left:18px;padding-right:18px}.bar{gap:6px}.brand span{display:none}nav{margin-left:0}nav a{padding:14px 10px}header{padding-top:env(safe-area-inset-top)}
+.hero{min-height:calc(100svh - 52px)}.hero-in{gap:20px;padding-top:28px;padding-bottom:36px}.hav{order:-1;width:96px;height:96px;box-shadow:6px 6px 0 var(--sh)}
+.hero h1{font-size:12.5vw}.role{font-size:1.35rem}.lead{font-size:1.05rem}.fl{opacity:.25}.fl:nth-child(n+9){display:none}
+.sec{padding:60px 0}h2{margin-bottom:28px}.two{grid-template-columns:1fr;gap:28px}.two p{font-size:1.1rem}
+.grid,.wide{grid-template-columns:1fr;gap:16px}.sg{grid-template-columns:1fr 1fr;gap:12px}.sg .card{padding:12px}.sg .card span{font-size:.8rem}.sg .sk em{font-size:.85rem}
+.stat{padding:14px}.stat b{font-size:2.4rem}.btn{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span{opacity:1}}
 </style></head><body>
 <header><div class="bar"><a class="brand" href="#top" id="br"></a><nav id="nav"></nav></div></header>
@@ -73,14 +78,14 @@ const proj=o=>{const e=box(o);if(o.image)e.append(img(o.image,'th'));const t=el(
  if(o.desc)e.append(el('span',0,o.desc));if(Array.isArray(o.tech)&&o.tech.length)e.append(tags(o.tech));if(o.year)e.append(el('span',0,o.year));return e};
 const team=o=>{const e=box(o),t=el('div','sk'),l=el('div','sk');if(o.logo)l.append(img(o.logo,'tl'));l.append(el('b',0,o.name));t.append(l);if(o.role)t.append(el('span','chip',o.role));e.append(t);
  if(o.desc)e.append(el('span',0,o.desc));if(o.since)e.append(el('span',0,'Từ '+o.since));return e};
-const grid=(a,f,w)=>add(el('div','grid'+(w?' wide':'')),...(a||[]).map(f));
+const grid=(a,f,w,x)=>add(el('div','grid'+(w?' wide':'')+(x?' '+x:'')),...(a||[]).map(f));
 const sec=(id,t,...k)=>{const s=el('section','sec'),w=el('div','wrap'),h=el('div','rv');s.id=id;h.append(el('h2',0,t));w.append(h,...k);s.append(w);return s};
 function hero(){const s=el('section','hero'),w=el('div','wrap hero-in'),L=el('div'),roles=(D.tagline||'').split('•').map(x=>x.trim()).filter(Boolean);s.id='top';
  for(let i=0;i<16;i++){const f=el('i','fl'+(i%3?'':' y'));f.style.cssText=`left:${Math.random()*100}%;--s:${14+Math.random()*34}px;--t:${9+Math.random()*10}s;animation-delay:-${Math.random()*14}s`;s.append(f)}
  const h=el('h1');h.setAttribute('aria-label',D.name);[...D.name].forEach((c,i)=>{const p=el('span',0,c);p.style.setProperty('--d',i);h.append(p)});
  const r=el('p','role'),rs=el('span',0,roles[0]||'');r.append(rs);let n=0;if(roles.length>1)setInterval(()=>{rs.textContent=roles[++n%roles.length];rs.style.animation='none';void rs.offsetWidth;rs.style.animation=''},2200);
  const b1=el('a','btn p','Xem dự án');b1.href='#du-an';const b2=el('a','btn','Liên hệ');b2.href='#lien-he';
- add(L,el('p','hi','Xin chào, mình là'),h,r,el('p','lead',D.about),b1,b2);w.append(L);if(D.avatar)w.append(img(D.avatar,'hav'));s.append(w);return s}
+ add(L,el('p','hi',D.team||'Xin chào'),h,r,el('p','lead',D.about),b1,b2);w.append(L);if(D.avatar)w.append(img(D.avatar,'hav'));s.append(w);return s}
 function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.teams||[];
  const st=D.stats&&D.stats.length?D.stats:[{label:'Dự án',value:P.length},{label:'Team',value:T.length},{label:'Kỹ năng',value:sk.length}];
  const mq=el('div','mq'),tr=el('div','track');[...sk,...sk,...sk,...sk].forEach(x=>tr.append(el('span',0,x)));mq.append(tr);
@@ -91,7 +96,7 @@ function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.
  const ev=[...P.map(p=>({d:pd(p.year),t:p.name,s:p.desc})),...T.map(t=>({d:pd(t.since),t:t.name,s:(t.role||'Thành viên')+(t.desc?' - '+t.desc:'')}))].filter(e=>e.d).sort((a,b)=>b.d.k-a.d.k);
  const tl=el('ul','tmln');ev.forEach(e=>{const li=el('li');add(li,el('em',0,e.d.l),el('b',0,e.t),el('span',0,e.s||''));tl.append(li)});
  m.append(hero(),mq,sec('gioi-thieu','Giới thiệu',stats,add(el('div','two'),ab,ab2)),sec('du-an','Dự án',grid(P,proj,1)),...(ev.length?[sec('hanh-trinh','Hành trình',tl)]:[]),
-  sec('team','Team ('+T.length+')',grid(T,team,1)),sec('ky-nang','Kỹ năng',grid(D.skills,skill)),
+  sec('team','Team ('+T.length+')',grid(T,team,1)),sec('ky-nang','Kỹ năng',grid(D.skills,skill,0,'sg')),
   sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,card)));
  m.querySelector('#gioi-thieu .two').style.marginTop='48px';
  m.querySelectorAll('.card,.stat,.tmln li,.info li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms'})}
