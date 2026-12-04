@@ -230,6 +230,12 @@
       "logo": ""
     }
   ],
+  "music": [
+    {
+      "name": "The Best",
+      "url": "https://open.spotify.com/playlist/1Oe8uWf4Pc4SDZWZlA7eOt"
+    }
+  ],
   "links": [
     {
       "label": "GitHub: MinhbaoGDVN",
