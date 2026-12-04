@@ -136,7 +136,7 @@
       "name": "This page",
       "desc": "Trang thông tin cá nhân này.",
       "url": "https://minhbaogdvn.vercel.app",
-      "image": "",
+      "image": "minhbaogdvn.png",
       "tag": "Web",
       "year": "Tháng 8 Năm 2025",
       "tech": [
@@ -164,7 +164,7 @@
       "name": "MBS Inc Website",
       "desc": "Website giới thiệu team MBS Inc.",
       "url": "https://minhbaostudio.vercel.app",
-      "image": "",
+      "image": "mbs.png",
       "tag": "Web",
       "year": "Tháng 8 Năm 2026",
       "tech": [
@@ -201,7 +201,7 @@
       "name": "Đếm Ngược VN",
       "desc": "Đếm ngược các sự kiện lớn.",
       "url": "https://demnguoc-vietnam.vercel.app/",
-      "image": "",
+      "image": "demnguocvietnam.png",
       "tag": "Web",
       "year": "Tháng 11 Năm 2026",
       "tech": [
