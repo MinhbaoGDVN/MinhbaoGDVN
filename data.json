@@ -113,6 +113,11 @@
       "name": "Go",
       "level": 33,
       "desc": "Làm app."
+    },
+    {
+      "name": "Rubik",
+      "level": 24,
+      "desc": "Giải được 1 tầng."
     }
   ],
   "gaming": [
