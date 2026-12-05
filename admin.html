@@ -36,7 +36,7 @@ button:hover,.btn:hover{box-shadow:2px 2px 0 var(--sh)}button.p{background:var(-
 const $=s=>document.querySelector(s);let data,sha,dirty=0,S=[];
 const L={name:['Tên','Hiện ở thanh bên và tiêu đề tab'],tagline:['Câu giới thiệu','Dòng chữ lớn ở trang chủ'],description:['Mô tả trang','Hiện trên Google và khi chia sẻ link'],team:['Team chính','Hiện dưới tên ở thanh bên'],accent:['Màu nhấn','Màu của tab đang chọn và thanh kỹ năng'],
 background:['Ảnh nền','Tên file trong thư mục assets, ví dụ background.webp'],avatar:['Ảnh đại diện','Tên file trong thư mục assets, ví dụ favicon.jpg'],about:['Giới thiệu','Đoạn văn ở trang chủ'],
-stats:['Số liệu','Các con số chạy ở trang chủ (ví dụ 11 và hậu tố +)'],value:['Số',''],suffix:['Hậu tố','Ví dụ +'],music:['Âm nhạc','Dán link Spotify hoặc YouTube (bài hát, playlist, album) vào ô Link, trang tự tạo trình phát'],footer:['Chân trang','Dòng bản quyền ở cuối trang'],info:['Thông tin','Mỗi dòng một ý, hiện ở trang chủ'],gaming:['Gaming','Mỗi dòng một game'],
+stats:['Số liệu','Các con số chạy ở trang chủ (ví dụ 11 và hậu tố +)'],value:['Số',''],suffix:['Hậu tố','Ví dụ +'],music:['Âm nhạc','Dán link Spotify hoặc YouTube (bài hát, playlist, album) vào ô Link, trang tự tạo trình phát'],bgm:['Nhạc nền','Tên file trong thư mục assets, ví dụ music.mp4. Để trống để tắt nút nhạc.'],footer:['Chân trang','Dòng bản quyền ở cuối trang'],info:['Thông tin','Mỗi dòng một ý, hiện ở trang chủ'],gaming:['Gaming','Mỗi dòng một game'],
 projects:['Dự án','Hiện ở tab Dự án'],teams:['Team','Các team bạn tham gia, hiện ở tab Team và trang chủ'],skills:['Kỹ năng','Mức từ 0 đến 100, hiện thành thanh 10 ô'],links:['Links','Link mạng xã hội, trang cá nhân...'],contact:['Liên hệ','Email, số điện thoại... (link dạng mailto:abc@gmail.com)'],
 name_:0,desc:['Mô tả',''],url:['Link','Để trống thì thẻ không bấm được'],image:['Icon','Tên file ảnh vuông trong assets/projects, ví dụ modin.png'],tag:['Trạng thái','Ví dụ Đang làm, Hoàn thành'],year:['Năm',''],tech:['Công nghệ','Mỗi dòng một cái'],
 role:['Vai trò','Ví dụ Dev, Admin'],since:['Tham gia từ','Ví dụ 2025'],logo:['Logo','Tên file trong assets/teams, ví dụ skyline.png'],level:['Mức (0-100)',''],label:['Tên hiển thị','']};
@@ -44,13 +44,14 @@ const lab=(k,it)=>it&&k=='name'?['Tên','']:L[k]||[k,''];
 const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const say=t=>$('#msg').textContent=t;const ch=()=>{dirty=1;say('● Chưa lưu')};
 const def=s=>Array.isArray(s)?[]:typeof s=='number'?0:'';
-const FD={image:'assets/projects',logo:'assets/teams',avatar:'assets',background:'assets'};
+const FD={image:'assets/projects',logo:'assets/teams',avatar:'assets',background:'assets',bgm:'assets'};
 const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9._-]/g,'');
 const ghu=p=>`https://api.github.com/repos/${$('#repo').value}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
 const hdr=()=>({Authorization:'Bearer '+$('#tok').value,Accept:'application/vnd.github+json'});
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 async function upload(file,folder){
- if(file.size>8*1024*1024){say('File quá lớn (tối đa 8MB)');return null}
+ const aud=/^(audio|video)\//.test(file.type)||/\.(mp3|m4a|mp4|ogg|wav|aac)$/i.test(file.name),max=(aud?25:8)*1024*1024;
+ if(file.size>max){say('File quá lớn (tối đa '+(aud?25:8)+'MB)');return null}
  const name=slug(file.name);if(!name){say('Tên file không hợp lệ');return null}
  const path=folder+'/'+name;say('Đang tải '+name+'...');let sha;
  try{const g=await fetch(ghu(path)+'?ref=main&t='+Date.now(),{headers:hdr()});if(g.ok)sha=(await g.json()).sha}catch(e){}
@@ -63,10 +64,10 @@ function input(o,k,box,it){const v=o[k],[n,h]=lab(k,it);box.append(mk('label',n)
  const i=mk(Array.isArray(v)||k=='about'?'textarea':'input');if(k=='accent')i.type='color';if(typeof v=='number'){i.type='number';i.min=0;i.max=100}
  i.value=Array.isArray(v)?v.join('\n'):v;
  i.oninput=()=>{o[k]=Array.isArray(v)?i.value.split('\n').map(s=>s.trim()).filter(Boolean):typeof v=='number'?Number(i.value):i.value;ch();if(FD[k])show(i.value)};
- if(FD[k]){const row=mk('div','','row'),th=mk('img'),b=mk('button','Tải ảnh lên'),fi=mk('input');th.style.cssText='height:44px;border:2px solid var(--ln);display:none';fi.type='file';fi.accept='image/*';fi.hidden=true;
-  var show=n=>{const p=!n?'':/^([a-z]+:|\/|assets\/)/i.test(n)?n:/\//.test(n)?'assets/'+n:FD[k]+'/'+n;th.style.display=p?'block':'none';if(p)th.src=p};
+ if(FD[k]){const row=mk('div','','row'),th=mk('img'),b=mk('button',k=='bgm'?'Tải nhạc lên':'Tải ảnh lên'),fi=mk('input');th.style.cssText='height:44px;border:2px solid var(--ln);display:none';fi.type='file';fi.accept=k=='bgm'?'audio/*,video/mp4,.mp3,.m4a,.mp4,.ogg,.wav,.aac':'image/*';fi.hidden=true;
+  var show=n=>{if(k=='bgm')return;const p=!n?'':/^([a-z]+:|\/|assets\/)/i.test(n)?n:/\//.test(n)?'assets/'+n:FD[k]+'/'+n;th.style.display=p?'block':'none';if(p)th.src=p};
   th.onerror=()=>th.style.display='none';b.onclick=()=>fi.click();
-  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const n=await upload(f,FD[k]);if(n){o[k]=n;i.value=n;th.src=URL.createObjectURL(f);th.style.display='block';ch();say('Đã tải '+n+'. Nhớ bấm Lưu & deploy để áp dụng tên file.')}fi.value=''};
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const n=await upload(f,FD[k]);if(n){o[k]=n;i.value=n;if(k=='bgm'){const au=mk('audio');au.controls=true;au.src=URL.createObjectURL(f);au.style.cssText='width:100%;margin-top:8px';box.querySelectorAll('audio').forEach(x=>x.remove());box.append(au)}else{th.src=URL.createObjectURL(f);th.style.display='block'}ch();say('Đã tải '+n+'. Nhớ bấm Lưu & deploy để áp dụng tên file.')}fi.value=''};
   i.oninput=(f=>()=>{f();show(i.value)})(i.oninput);box.append(i);row.append(b,fi,th);box.append(row);show(v);return}
  box.append(i)}
 function list(o,k,box){const[n,h]=lab(k);box.append(mk('h2',n+' ('+o[k].length+')'));if(h)box.append(mk('small',h));const wrap=mk('div');box.append(wrap);
@@ -83,17 +84,17 @@ function list(o,k,box){const[n,h]=lab(k);box.append(mk('h2',n+' ('+o[k].length+'
     keys.forEach((p,i)=>{const v=c[i]||'';t[p]=Array.isArray(s0[p])?v.split(',').map(x=>x.trim()).filter(Boolean):typeof s0[p]=='number'?Number(v)||0:v});a.push(t)});ch();draw()};
    wrap.append(ta,ok)};
   r.append(add,bulk);wrap.append(r)};draw()}
-function fileTab(f){f.append(mk('small','Tải ảnh thẳng lên repo (tối đa 8MB mỗi file). Tên file tự đổi thành chữ thường, không dấu. Tải lại file cùng tên để thay ảnh cũ. Tải og.png vào thư mục assets để đổi ảnh khi chia sẻ link.'));
- const sel=mk('select');[['assets','assets (nền, avatar, og.png)'],['assets/projects','assets/projects (ảnh dự án)'],['assets/teams','assets/teams (logo team)']].forEach(([v,t])=>{const o=mk('option',t);o.value=v;sel.append(o)});
- const fi=mk('input'),out=mk('div');fi.type='file';fi.accept='image/*';fi.multiple=true;
+function fileTab(f){f.append(mk('small','Tải ảnh (tối đa 8MB) hoặc nhạc (tối đa 25MB) thẳng lên repo. Tên file tự đổi thành chữ thường, không dấu. Tải lại file cùng tên để thay file cũ. Tải og.png vào thư mục assets để đổi ảnh khi chia sẻ link. Nhạc nền: tải vào thư mục assets rồi điền tên file ở ô Nhạc nền (tab Chung).'));
+ const sel=mk('select');[['assets','assets (nền, avatar, og.png, nhạc)'],['assets/projects','assets/projects (ảnh dự án)'],['assets/teams','assets/teams (logo team)']].forEach(([v,t])=>{const o=mk('option',t);o.value=v;sel.append(o)});
+ const fi=mk('input'),out=mk('div');fi.type='file';fi.accept='image/*,audio/*,video/mp4,.mp3,.m4a,.mp4,.ogg,.wav,.aac';fi.multiple=true;
  fi.onchange=async()=>{for(const file of fi.files){const n=await upload(file,sel.value);if(n)out.append(mk('p',sel.value+'/'+n+'  (tên file để điền: '+n+')'))}fi.value=''};
- f.append(mk('label','Thư mục'),sel,mk('label','Chọn ảnh'),fi,out)}
-function tab(i){[...$('#tabs').children].forEach((b,j)=>b.classList.toggle('on',i==j));const f=$('#form');f.replaceChildren(mk('h1',S[i][0]));if(S[i][0]=='Tệp ảnh'){fileTab(f);return}
+ f.append(mk('label','Thư mục'),sel,mk('label','Chọn file'),fi,out)}
+function tab(i){[...$('#tabs').children].forEach((b,j)=>b.classList.toggle('on',i==j));const f=$('#form');f.replaceChildren(mk('h1',S[i][0]));if(S[i][0]=='Tệp'){fileTab(f);return}
  S[i][1].forEach(k=>{const v=data[k];Array.isArray(v)&&(typeof v[0]=='object'||['projects','teams','skills','links','contact','stats','music'].includes(k))?list(data,k,f):input(data,k,f)})}
 async function load(){$('#err').textContent='';localStorage.repo=$('#repo').value;localStorage.tok=$('#tok').value;
  const r=await api('GET');if(!r.ok){$('#err').textContent='Lỗi '+r.status+': kiểm tra lại repo và token';return}
- const j=await r.json();sha=j.sha;data=JSON.parse(dec(j.content));if(!('music' in data))data.music=[];
- S=[['Chung',['name','tagline','description','team','accent','background','avatar','about','footer']],['Thông tin',['info','gaming','stats']],['Dự án',['projects']],['Team',['teams']],['Kỹ năng',['skills']],['Âm nhạc',['music']],['Tệp ảnh',[]],['Links',['links']],['Liên hệ',['contact']]].map(([n,a])=>[n,a.filter(k=>k in data)]);
+ const j=await r.json();sha=j.sha;data=JSON.parse(dec(j.content));if(!('music' in data))data.music=[];if(!('bgm' in data))data.bgm='music.mp4';
+ S=[['Chung',['name','tagline','description','bgm','team','accent','background','avatar','about','footer']],['Thông tin',['info','gaming','stats']],['Dự án',['projects']],['Team',['teams']],['Kỹ năng',['skills']],['Âm nhạc',['music']],['Tệp',[]],['Links',['links']],['Liên hệ',['contact']]].map(([n,a])=>[n,a.filter(k=>k in data)]);
  const used=S.flatMap(x=>x[1]),rest=Object.keys(data).filter(k=>!used.includes(k));if(rest.length)S.push(['Khác',rest]);
  S.forEach((s,i)=>{const b=mk('button',s[0]);b.onclick=()=>tab(i);$('#tabs').append(b)});
  $('#login').hidden=true;$('#app').hidden=false;say('Đã tải dữ liệu.');tab(0)}
