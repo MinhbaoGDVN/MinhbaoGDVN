@@ -120,7 +120,7 @@ function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.
  m.querySelector('#gioi-thieu .two').style.marginTop='48px';
  m.querySelectorAll('.card,.stat,.tmln li,.info li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms'})}
 function bgm(){const f=D.bgm===undefined?'music.mp4':D.bgm;if(!f)return;
- const au=new Audio(A(f)),b=el('button','bgm');au.loop=true;au.preload='none';au.volume=.4;b.title='Nhạc nền';b.setAttribute('aria-label','Bật/tắt nhạc nền');b.setAttribute('aria-pressed','false');
+ const au=new Audio(A(f)),b=el('button','bgm');au.loop=true;au.preload='none';au.volume=.7;b.title='Nhạc nền';b.setAttribute('aria-label','Bật/tắt nhạc nền');b.setAttribute('aria-pressed','false');
  for(let i=0;i<3;i++)b.append(el('i'));
  b.onclick=()=>{if(au.paused)au.play().catch(()=>b.remove());else au.pause()};
  au.onplay=()=>{b.classList.add('on');b.setAttribute('aria-pressed','true')};au.onpause=()=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')};
