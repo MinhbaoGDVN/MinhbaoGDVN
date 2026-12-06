@@ -94,6 +94,7 @@ const tags=a=>add(el('div','tags'),...a.map(x=>el('i',0,x)));
 const lk=(o,e)=>{if(o.url){e.href=/^([a-z]+:|#|\/|\.)/i.test(o.url)?o.url:'https://'+o.url;e.target='_blank';e.rel='noopener'}return e};
 const box=o=>lk(o,o.url?el('a','card'):el('div','card'));
 const card=o=>{const e=box(o);if(o.image)e.append(img(A(o.image),'th'));e.append(el('b',0,o.name||o.label));if(o.desc)e.append(el('span',0,o.desc));return e};
+const linkc=o=>{const e=card(o),bd=badge('sm');if(bd)e.querySelector('b').append(bd);return e};
 const skill=o=>{if(typeof o=='string')o={name:o};const c=el('div','card'),t=el('div','sk');t.append(el('b',0,o.name));
  if(o.level!=null){t.append(el('em',0,o.level+'%'));const m=el('div','blocks'),n=Math.round((+o.level||0)/10);for(let i=0;i<10;i++){const b=el('i',i<n?'on':'');b.style.setProperty('--k',i);m.append(b)}add(c,t,m)}else c.append(t);
  if(o.desc)c.append(el('span',0,o.desc));return c};
@@ -113,7 +114,7 @@ const grid=(a,f,w,x)=>add(el('div','grid'+(w?' wide':'')+(x?' '+x:'')),...(a||[]
 const sec=(id,t,...k)=>{const s=el('section','sec'),w=el('div','wrap'),h=el('div','rv');s.id=id;h.append(el('h2',0,t));w.append(h,...k);s.append(w);return s};
 function badge(c){const t=D.badge===undefined?'Đã xác minh':D.badge;if(!t)return null;const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg');
  v.setAttribute('viewBox','0 0 24 24');v.setAttribute('class','vb '+(c||''));v.setAttribute('role','img');v.setAttribute('aria-label',t);
- v.innerHTML='<rect x="4" y="4" width="16" height="16" fill="#1d9bf0"/><rect x="4" y="4" width="16" height="16" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M8 12.5l2.6 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/>';
+ v.innerHTML='<circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
  const ti=document.createElementNS(ns,'title');ti.textContent=t;v.prepend(ti);return v}
 function hero(){const s=el('section','hero'),w=el('div','wrap hero-in'),L=el('div'),roles=(D.tagline||'').split('•').map(x=>x.trim()).filter(Boolean);s.id='top';
  for(let i=0;i<16;i++){const f=el('i','fl'+(i%3?'':' y'));f.style.cssText=`left:${Math.random()*100}%;--s:${14+Math.random()*34}px;--t:${9+Math.random()*10}s;animation-delay:-${Math.random()*14}s`;s.append(f)}
@@ -134,7 +135,7 @@ function build(){const sk=(D.skills||[]).map(x=>x.name||x),P=D.projects||[],T=D.
  const tl=el('ul','tmln');ev.forEach(e=>{const li=el('li');add(li,el('em',0,e.d.l),el('b',0,e.t),el('span',0,e.s||''));tl.append(li)});
  m.append(hero(),mq,sec('gioi-thieu','Giới thiệu',stats,add(el('div','two'),ab,ab2)),sec('du-an','Dự án',grid(P,proj,1)),...(ev.length?[sec('hanh-trinh','Hành trình',tl)]:[]),
   sec('team','Team ('+T.length+')',grid(T,team,1)),sec('ky-nang','Kỹ năng',grid(D.skills,skill,0,'sg')),
-  ...(D.music&&D.music.length?[sec('am-nhac','Âm nhạc',grid(D.music,music,1))]:[]),sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,card)));
+  ...(D.music&&D.music.length?[sec('am-nhac','Âm nhạc',grid(D.music,music,1))]:[]),sec('lien-he','Liên hệ',grid(D.contact,card),el('h3',0,'Links'),grid(D.links,linkc)));
  m.querySelector('#gioi-thieu .two').style.marginTop='48px';
  m.querySelectorAll('.card,.stat,.tmln li,.info li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms'})}
 function toast(msg,type,ms){const t=el('div','toast '+(type||'info')),box=document.getElementById('toasts');t.setAttribute('role',type=='error'?'alert':'status');t.append(el('span',0,msg));
