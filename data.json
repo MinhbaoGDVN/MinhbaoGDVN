@@ -29,7 +29,7 @@
     },
     {
       "label": "Discord Bot",
-      "value": 11,
+      "value": 19,
       "suffix": "+"
     },
     {
@@ -280,5 +280,7 @@
     }
   ],
   "footer": "© 2026 MinhbaoGDVN and MBS TEAM - MIT License.",
-  "bgm": "music.mp3"
+  "bgm": "music.mp3",
+  "notice": "",
+  "badge": "Đã xác minh"
 }
