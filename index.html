@@ -73,6 +73,7 @@ h3{margin:28px 0 12px;font-size:1.2rem}.two h3{margin-top:0}
 .bgm.on{background:var(--ac)}.bgm.on i{background:#0b0e1f;animation:eq .8s ease-in-out infinite alternate}.bgm.on i:nth-child(2){animation-delay:.2s}.bgm.on i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:24px}}
 footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid var(--ln);background:var(--pn)}
+.dmca-badge{display:inline-block;margin-top:12px}.dmca-badge img{display:block;margin:auto}
 @media(max-width:760px){.wrap,.bar{padding-left:18px;padding-right:18px}.bar{gap:6px}.brand span{display:none}nav{margin-left:0}nav a{padding:14px 10px}header{padding-top:env(safe-area-inset-top)}
 .hero{min-height:calc(100svh - 52px)}.hero-in{gap:20px;padding-top:28px;padding-bottom:36px}.hav{order:-1;width:96px;height:96px;box-shadow:6px 6px 0 var(--sh)}
 .hero h1{font-size:11vw}.role{font-size:1.35rem}.lead{font-size:1.05rem}.fl{opacity:.25}.fl:nth-child(n+9){display:none}
@@ -83,7 +84,8 @@ footer{padding:32px 24px;text-align:center;color:var(--mu);border-top:2px solid 
 </style></head><body>
 <header><div class="bar"><a class="brand" href="#top" id="br"></a><nav id="nav"></nav></div></header>
 <div id="toasts" class="toast-box" aria-live="polite"></div>
-<main id="m"></main><footer id="ft">
+<main id="m"></main><footer id="ft"><div id="ft-txt"></div><a href="//www.dmca.com/Protection/Status.aspx?ID=7711417e-c790-4a8d-bcd0-678149d0c39f" title="DMCA.com Protection Status" class="dmca-badge"><img src="https://images.dmca.com/Badges/DMCA_logo-grn-btn120w.png?ID=7711417e-c790-4a8d-bcd0-678149d0c39f" alt="DMCA.com Protection Status" /></a></footer>
+<script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
 <script>
 const SEC=[['gioi-thieu','Giới thiệu'],['du-an','Dự án'],['hanh-trinh','Hành trình'],['team','Team'],['ky-nang','Kỹ năng'],['am-nhac','Âm nhạc'],['lien-he','Liên hệ']];let D;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -163,7 +165,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
  document.documentElement.style.setProperty('--ac',d.accent||'#5b8cff');
  if(d.background)document.body.style.setProperty('--bgimg','url("'+encodeURI(A(d.background))+'")');
  document.title=d.name;document.querySelector('meta[name=description]').content=d.description||d.tagline||'';
- if(d.avatar)br.append(img(A(d.avatar),'lg'));document.querySelector('link[rel=icon]').href=A(d.avatar);const sp=el('span',0,d.name),bb=badge('sm');if(bb)sp.append(bb);br.append(sp);ft.textContent=d.footer||'';
+ if(d.avatar)br.append(img(A(d.avatar),'lg'));document.querySelector('link[rel=icon]').href=A(d.avatar);const sp=el('span',0,d.name),bb=badge('sm');if(bb)sp.append(bb);br.append(sp);document.getElementById('ft-txt').textContent=d.footer||'';
  SEC.filter(([id])=>id!='am-nhac'||(d.music&&d.music.length)).forEach(([id,t])=>{const a=el('a',0,t);a.href='#'+id;nav.append(a)});build();motion();bgm();notice(d.notice)})
  .catch(e=>{m.textContent='Không tải được dữ liệu trang.';toast('Không tải được dữ liệu trang. Hãy thử tải lại (F5).','error',9000);console.error(e)});
 </script></body></html>
