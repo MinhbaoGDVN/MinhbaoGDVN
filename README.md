@@ -1,8 +1,12 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/MinhbaoGDVN/MinhbaoGDVN/main/assets/favicon.jpg" width="108" height="108" alt="MinhbaoGDVN avatar" />
+
 # MinhbaoGDVN
 
-[![VN](https://img.shields.io/badge/VN-ef4444?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZWY0NDQ0Ii8+PHBvbHlnb24gZmlsbD0iI2ZhY2MxNSIgcG9pbnRzPSIxNSw0IDE3LjksMTIuOSA5LjgsNy40IDIwLjIsNy40IDEyLjEsMTIuOSIvPjwvc3ZnPg==&logoColor=facc15)](https://minhbaogdvn.vercel.app)
+**Developer • Gamer • Builder • Discord Server Moderator • Discord Bot Developer • Youtuber • Streamer**
+
+[![VN](https://img.shields.io/badge/VN-ef4444?style=flat)](https://minhbaogdvn.vercel.app)
 [![Portfolio](https://img.shields.io/badge/Portfolio-3b82f6?style=flat&logo=vercel&logoColor=ffffff)](https://minhbaogdvn.vercel.app)
 [![Discord](https://img.shields.io/badge/Discord-6366f1?style=flat&logo=discord&logoColor=ffffff)](https://discord.gg/wXP2R3uyRw)
 [![Spotify](https://img.shields.io/badge/Spotify-22c55e?style=flat&logo=spotify&logoColor=ffffff)](https://open.spotify.com/user/31h6lu7twlwgffgiro7gllbhd264)
@@ -22,6 +26,16 @@ Xin chào, mình là **Minh Bảo**, lập trình viên ở Hồ Chí Minh, Vi�
 - **Team:** **[The Skyline Team](https://theskyline-game.vercel.app)** (`Owner`, từ 11/2026)
 - **Stats:** `7+` Dự án • `19+` Discord Bot • `14+` Kỹ năng • `9+` Server Discord quản lý
 - **Fun fact:** Thích ăn pizza
+
+---
+
+### GitHub Stats
+
+<div align="center">
+
+![GitHub Streak Stats](https://github-readme-streak-stats.herokuapp.com?user=MinhbaoGDVN&theme=radical&background=000000)
+
+</div>
 
 ---
 
