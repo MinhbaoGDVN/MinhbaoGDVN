@@ -2,13 +2,12 @@
 
 # MinhbaoGDVN
 
-**Developer • Gamer • Builder • Discord Server Moderator • Discord Bot Developer • Youtuber • Streamer**
-
-[![Website](https://img.shields.io/badge/Portfolio-minhbaogdvn.vercel.app-5b8cff?style=flat-square&logo=vercel&logoColor=white)](https://minhbaogdvn.vercel.app)
-[![Discord](https://img.shields.io/badge/Discord-Server-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/wXP2R3uyRw)
-[![Spotify](https://img.shields.io/badge/Spotify-MinhbaoGDVN-1DB954?style=flat-square&logo=spotify&logoColor=white)](https://open.spotify.com/user/31h6lu7twlwgffgiro7gllbhd264)
-[![guns.lol](https://img.shields.io/badge/guns.lol-MinhbaoGDVN-000000?style=flat-square)](https://guns.lol/minhbaogdvn)
-[![Email](https://img.shields.io/badge/Email-minhbaom45%40gmail.com-5b8cff?style=flat-square&logo=gmail&logoColor=white)](mailto:minhbaom45@gmail.com)
+[![VN](https://img.shields.io/badge/VN-ef4444?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZWY0NDQ0Ii8+PHBvbHlnb24gZmlsbD0iI2ZhY2MxNSIgcG9pbnRzPSIxNSw0IDE3LjksMTIuOSA5LjgsNy40IDIwLjIsNy40IDEyLjEsMTIuOSIvPjwvc3ZnPg==&logoColor=facc15)](https://minhbaogdvn.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-3b82f6?style=flat&logo=vercel&logoColor=ffffff)](https://minhbaogdvn.vercel.app)
+[![Discord](https://img.shields.io/badge/Discord-6366f1?style=flat&logo=discord&logoColor=ffffff)](https://discord.gg/wXP2R3uyRw)
+[![Spotify](https://img.shields.io/badge/Spotify-22c55e?style=flat&logo=spotify&logoColor=ffffff)](https://open.spotify.com/user/31h6lu7twlwgffgiro7gllbhd264)
+[![guns.lol](https://img.shields.io/badge/guns.lol-f97316?style=flat&logo=linktree&logoColor=ffffff)](https://guns.lol/minhbaogdvn)
+[![Email](https://img.shields.io/badge/Email-06b6d4?style=flat&logo=gmail&logoColor=ffffff)](mailto:minhbaom45@gmail.com)
 
 </div>
 
@@ -20,7 +19,7 @@ Xin chào, mình là **Minh Bảo**, lập trình viên ở Hồ Chí Minh, Vi�
 
 - **Location:** Hồ Chí Minh, Việt Nam
 - **Focus:** Discord Bot Developer • Discord Moderator • Windows 10
-- **Team:** **[The Skyline Team](https://theskyline-game.vercel.app)** (`Owner`, từ 11/2026) — Team làm game The Skyline
+- **Team:** **[The Skyline Team](https://theskyline-game.vercel.app)** (`Owner`, từ 11/2026)
 - **Stats:** `7+` Dự án • `19+` Discord Bot • `14+` Kỹ năng • `9+` Server Discord quản lý
 - **Fun fact:** Thích ăn pizza
 
@@ -65,15 +64,6 @@ Xin chào, mình là **Minh Bảo**, lập trình viên ở Hồ Chí Minh, Vi�
 
 - **Games:** Minecraft Bedwars • Minecraft PVP • Roblox • Geometry Dash (GD Creator)
 - **Playlist:** [The Best — Spotify](https://open.spotify.com/playlist/1Oe8uWf4Pc4SDZWZlA7eOt)
-
----
-
-### GitHub Stats
-
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=MinhbaoGDVN&show_icons=true&theme=github_dark&title_color=5b8cff&icon_color=5b8cff&hide_border=true&bg_color=0d1117" alt="GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MinhbaoGDVN&layout=compact&theme=github_dark&title_color=5b8cff&hide_border=true&bg_color=0d1117" alt="Top Languages" />
-</div>
 
 <div align="center">
   <sub>© 2026 MinhbaoGDVN — MIT License</sub>
